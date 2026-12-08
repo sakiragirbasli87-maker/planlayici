@@ -7,9 +7,8 @@ export class PlannerSync{
   // remote: {read()→{state,revision}, write(state,revision)→{revision}|{conflict,state,revision}}
   this.account=account;this.remote=remote;this.key=`planlayicim:account:${account.id}`;this.onState=onState;this.onStatus=onStatus;this.onConflict=onConflict;this.busy=false;
   const stored=persistence.read(this.key),saved=stored?JSON.stringify(stored):null;
-  if(saved){this.doc=JSON.parse(saved);if(this.doc.current.items)localStorage.setItem(this.key+':before-common-ui',saved);this.doc.current=validateState(this.doc.current);this.doc.base=validateState(this.doc.base);if(this.doc.userId!==account.id)throw Error('Hesap çalışma alanı uyuşmuyor.');}
+  if(saved){this.doc=JSON.parse(saved);this.doc.current=validateState(this.doc.current);this.doc.base=validateState(this.doc.base);if(this.doc.userId!==account.id)throw Error('Hesap çalışma alanı uyuşmuyor.');}
   else{const blank=initialState();this.doc={userId:account.id,current:blank,base:structuredClone(blank),revision:0,pending:false,lastSync:null};}
-  if(this.doc.conflict?.state?.items){const old=this.doc.conflict,local=validateState(resolveConflicts(old,old.conflicts.map(()=>'local'))),remote=validateState(resolveConflicts(old,old.conflicts.map(()=>'remote'))),m=mergeThreeWay(this.doc.base,local,remote);this.doc.current=m.state;if(m.conflicts.length)this.doc.conflict=m;else delete this.doc.conflict;}
   if(this.doc.conflict){const normalized=validateState(this.doc.conflict.state);this.doc.conflict.state=normalized;this.doc.conflict.conflicts=this.doc.conflict.conflicts.filter(c=>typeof c.path[0]!=='string'||Object.hasOwn(normalized,c.path[0])||Object.hasOwn(this.doc.current,c.path[0]));if(!this.doc.conflict.conflicts.length)delete this.doc.conflict;}
   if(saved&&JSON.stringify(this.doc)!==saved&&!localStorage.getItem(this.key+':before-2026-10-24')){try{localStorage.setItem(this.key+':before-2026-10-24',saved);}catch{/* A full backup store must not block access to the current records. */}}
   this.lastStored=structuredClone(this.doc.current);this.ready=persistence.migrate(this.key,this.doc,saved);this.ready.catch(()=>this.status('Kaydedilemedi; JSON yedeği indirin'));
@@ -28,7 +27,6 @@ export class PlannerSync{
     // Adopt the newest same-origin tab envelope before network work.
     await this.ready;const stored=await persistence.latest(this.key);if(stored&&!same(stored.current,this.lastStored)){const m=mergeThreeWay(this.lastStored,this.doc.current,stored.current);this.doc.current=validateState(m.state);this.doc.base=stored.base;this.doc.revision=stored.revision;if(m.conflicts.length||stored.conflict){this.doc.conflict=m.conflicts.length?m:stored.conflict;await this.store();this.onState(this.doc.current);this.onConflict();return;}this.doc.pending=true;this.onState(this.doc.current);}
     this.status('Eşitleniyor…');const remote=await this.remote.read();
-    if(remote.state?.items)localStorage.setItem(this.key+':remote-before-common-ui',JSON.stringify(remote));
     const m=remote.state?mergeThreeWay(this.doc.base,this.doc.current,validateState(remote.state)):{state:this.doc.current,conflicts:[]};
     this.doc.base=structuredClone(remote.state||this.doc.base);this.doc.revision=remote.revision;
     if(m.conflicts.length){this.doc.conflict=m;this.doc.current=validateState(m.state);this.store();this.status('Çakışma çözümü bekleniyor');this.onState(this.doc.current);this.onConflict();return;}

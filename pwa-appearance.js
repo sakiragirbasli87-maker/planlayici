@@ -1,7 +1,7 @@
 /* Classic script: apply the last displayed theme before styles and app modules load.
    The same palette generates public installation manifests in prepare-site.mjs. */
 (()=>{
- const themes=Object.freeze({main:'#faf9f7',studio:'#fffcf7',pop:'#fcf6e8',premium:'#f8f4ea',glass:'#dce8fa',minimal:'#ffffff',night:'#0b1220',corporate:'#f7faff',classic:'#eae2d1',botanical:'#f8f5ec',mediterranean:'#fbf8f1'});
+ const themes=Object.freeze({main:'#faf9f7',night:'#0b1220'});
  const key='hayat-planner-appearance-v1';
  function apply(theme,background,persist=false){
   if(!Object.hasOwn(themes,theme))theme='main';

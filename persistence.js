@@ -1,7 +1,7 @@
 import {mergeThreeWay} from './merge.js';
 
 // Separate rows keep writes bounded to changed entities. The legacy keys are
-// retained as migration sources; they are never overwritten or removed here.
+// retained as migration sources; only forget() removes a workspace, on sign-out.
 const memory=new Map(), encoded=new Map();
 let db, failure, tail=Promise.resolve();
 const copy=x=>x===undefined?undefined:structuredClone(x);
@@ -103,4 +103,17 @@ export async function migrate(key,value,raw){
  const rows=await request(db.transaction('rows').objectStore('rows').index('workspace').getAll(key));
  // IndexedDB returns rows sorted by path, so object key order differs; compare content, not order.
  if(canonical(inflate(rows))!==canonical(value))throw Error('Eski kayıt aktarımı doğrulanamadı; kaynak korundu.');
+}
+// Removes one workspace from this device: its rows, its backups and its localStorage copies.
+// Used on sign-out so an account's planner is not left readable on a shared device.
+export async function forget(key){
+ await tail.catch(()=>{});
+ memory.delete(key);encoded.delete(key);
+ const stale=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k===key||k.startsWith(key+':'))stale.push(k);}for(const k of stale)localStorage.removeItem(k);
+ if(!db)return;
+ const tx=transaction(),complete=done(tx),rows=tx.objectStore('rows'),backups=tx.objectStore('backups');
+ rows.index('workspace').getAllKeys(key).onsuccess=e=>{for(const k of e.target.result)rows.delete(k);};
+ backups.delete('legacy:'+key);
+ const cursor=backups.openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;if(c.value?.workspace===key)c.delete();c.continue();};
+ await complete;
 }
