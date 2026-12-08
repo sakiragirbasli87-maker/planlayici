@@ -1,0 +1,2 @@
+import {createWorkbook} from './xlsx.js';
+export async function exportWorkbook(data,month,today){const bytes=createWorkbook(data,month,today),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='planlayici-'+month+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
