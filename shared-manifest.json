@@ -1,12 +1,10 @@
 {
   "format": "common-ui-1",
-  "revision": "b0ea4f433dc17bc21cbbde89a8490b606a2d0c81419901fbca9473b6e72e1f84",
+  "revision": "b6fa32b7c7bdcdeddfc63c56a503ca9cb0095606c3a9093fefabb178d948a69c",
   "files": {
     "account.js": "33285033f712bae8f28c3da59e272e548f6aec4646e06a3de68f7f6d02516c15",
-    "app.js": "e64ab2b19946c98708215996904272a23cf0e5e81bfe8b953dc66ff0ab90c1e9",
+    "app.js": "e3810188fd8ed0e9c59f24bf08cfaf6bfbfbf69e68cb938bc2819a2c1e85c702",
     "assets/brand/chapter.png": "03434590dea0d29156d81350e0a3170deddd3c6fb95aee55b1e496f6164ca4e9",
-    "assets/fonts/PatrickHand-OFL.txt": "377f4f9c19e935228552478eb68cc2ed82910988a60ba60e2ac73b09f32d02d1",
-    "assets/fonts/PatrickHand-Regular.ttf": "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc",
     "assets/leaf.svg": "0b4ed9e0d9e2b35a9604cf5a01635ed662bae5caa8aef354ba77a5a9e45d4f85",
     "assets/pwa/night.json": "9be894fa818271f451849b859849c1bbf74189c2648828be8fd6189d89e8ea80",
     "assets/shortcut-icons/calendar.svg": "047dd12b147b4c3a43116d42df7fe2f2965ce43455ebf9d72c3bd69d3815c4e4",
@@ -22,15 +20,15 @@
     "daily-quotes.js": "669d0c151bb5c263e9ffe33975e3042eb6e07849fc31ec169ca41068f83f8ca7",
     "export.js": "715d8817cd5778dfb1f8c453e4c311322a0488138bbe402c7e424924d518f5ef",
     "firebase-config.js": "174bf6f6d33a95e9e001e3298b1cb9c1190ff0f27cbe47d09ed87e1c59910cde",
-    "index.html": "0fa032a737b1eb7a4dd9ca4cef327b76d69bed6e6570acd95012819d0f586e8e",
+    "index.html": "3fba192b78e3915fcff905279fde4f0feb4d8f5b65ba52288c183d9fe7d20b4f",
     "manifest.json": "14750439f61891191bfaf72d1262d01aa4820418d7f00015bd4bd9f8e313c8b9",
     "merge.js": "e13f92214744ce9c058c3e69e1baef1abaddd6cc524115bcc1a01dccb4fe62e3",
     "persistence.js": "2046fb2172cc91cbe8b9d2cb1dc44b28ffe9f9b3e68b927980d5bf2c88d701b4",
     "pwa-appearance.js": "fa3fbfe94d83ac4d3bce6d6cd40fe5b3cd740bcc6310c73df1b7007ce8189a3c",
-    "styles.css": "7254f5acb0b4f3971834581195b462df8cbddc120c003e9e13dfc6e7ec914794",
-    "sw.js": "18ce45b59569742fc30fc937b0cebd27672e3ccf59bb90a27b1f77a60fd8ef03",
+    "styles.css": "96b600620390963d13784f7fb1b86dd552fa7f9b39fac579dde2a53cae197e47",
+    "sw.js": "5008215e153368c76ed0bea13c05e89f7d9fd59fc0827691447be7da858c946d",
     "sync.js": "39df837b91ab4233e6e1534f2c1bd223a92599104d69ef26b5983ee81d2eb6a5",
-    "theme-design.css": "2851a007751575bbbf2d876fb077834f9b0a67a18eef448d81bd9324a758e36f",
+    "theme-design.css": "f851c136456e41b1613e8ef9eba56280cb4e925ec1875cccc9b91195e5cc6321",
     "xlsx.js": "c6926688a3a977bf1c631fd3a31b9b0792245de7be367264121f61ebbaee42ba"
   }
 }
