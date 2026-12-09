@@ -258,3 +258,38 @@ html[data-theme=night] body{background:radial-gradient(at top right,#18233d,tran
 .app-shell.themed .week-grid .day-card.weekend>header{background:transparent;color:var(--muted)}
 .app-shell.themed .week-grid .day-card.priority>header{color:var(--primary)}
 @media print{.calendar-grid{box-shadow:none!important;border-radius:0!important}.calendar-grid .calendar-event{background:#f4f1fa!important;box-shadow:inset 2px 0 0 #7967bf!important;color:#202b47!important;white-space:normal!important}.calendar-grid .day-cell.today .day-num{background:none!important;color:#202b47!important;font-weight:800!important}.calendar-grid .week-num{color:#77808d!important}}
+
+/* Görev aciliyeti (9 Aralık 2026): görevin yanında renkli, doğrudan değiştirilebilen etiket. */
+.urgency-pill{--u:#5b7fd6;flex-shrink:0;appearance:none;-webkit-appearance:none;width:auto;min-width:0;min-height:24px;height:24px;margin:0;padding:0 10px 0 20px;border:1px solid color-mix(in srgb,var(--u) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--u) 13%,var(--paper)) radial-gradient(circle at 10px 50%,var(--u) 3.5px,transparent 4px) no-repeat;color:color-mix(in srgb,var(--u) 80%,var(--ink));font:650 11px/22px var(--font);cursor:pointer;box-shadow:none}
+.urgency-pill:hover{border-color:var(--u)}
+.urgency-pill:focus-visible{outline:2px solid var(--u);outline-offset:2px}
+.urgency-pill[data-urgency=urgent]{--u:#e5484d}
+.urgency-pill[data-urgency=high]{--u:#ef8a2b}
+.urgency-pill[data-urgency=normal]{--u:#5b7fd6}
+.urgency-pill[data-urgency=low]{--u:#8a94a6}
+[data-theme=night] .urgency-pill{color:color-mix(in srgb,var(--u) 55%,#fff);background-color:color-mix(in srgb,var(--u) 20%,var(--paper))}
+[data-theme=night] .urgency-pill[data-urgency=low]{--u:#a3acbd}
+.urgency-pill option{color:var(--ink);background:var(--paper)}
+.task-row.completed .urgency-pill{opacity:.55}
+@media print{.urgency-pill{border:1px solid #999!important;background:none!important;color:#333!important;padding:0 6px!important}}
+.week-grid .urgency-pill{width:22px;padding:0;color:transparent!important;background-position:center;background-image:radial-gradient(circle at 50% 50%,var(--u) 4px,transparent 4.5px)}
+
+/* Takvim notları (9 Aralık 2026): krem kâğıt, sıcak vurgu rengi, çizgili yazı alanı, kahverengi mürekkep. */
+.note-box.warm-note{--tone:#d99a3a;--note-paper:#fffaf0;--note-ink:#5a4632;--note-line:color-mix(in srgb,var(--tone) 18%,transparent);position:relative;padding:16px 18px 12px;border:1px solid color-mix(in srgb,var(--tone) 28%,#efe6d6);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 9%,var(--note-paper)),var(--note-paper) 70px);box-shadow:0 1px 2px #6b4a1f0d,0 8px 22px -12px #6b4a1f29;overflow:hidden}
+.note-box.warm-note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tone);opacity:.75}
+.note-box.warm-note.tone-rose{--tone:#d9767e}
+.note-box.warm-note.tone-sage{--tone:#6f9f7f}
+.note-box.warm-note h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:color-mix(in srgb,var(--tone) 70%,var(--note-ink));font:italic 600 17px/1.2 var(--heading);letter-spacing:0;text-transform:none}
+.note-box.warm-note h3 .icon{width:18px;height:18px;padding:5px;box-sizing:content-box;border-radius:50%;background:color-mix(in srgb,var(--tone) 16%,transparent);color:var(--tone);flex-shrink:0}
+.app-shell .note-box.warm-note textarea{display:block;width:100%;min-height:128px;padding:2px 2px 0;border:0;border-radius:0;background:transparent repeating-linear-gradient(transparent,transparent 31px,var(--note-line) 31px,var(--note-line) 32px);background-attachment:local;line-height:32px!important;color:var(--note-ink)!important;font-size:15px;box-shadow:none;resize:vertical}
+.app-shell .note-box.warm-note textarea::placeholder{color:color-mix(in srgb,var(--note-ink) 45%,transparent);font-style:italic}
+.app-shell .note-box.warm-note textarea:focus{outline:0}
+.note-box.warm-note:focus-within{border-color:color-mix(in srgb,var(--tone) 60%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 18%,transparent),0 8px 22px -12px #6b4a1f29}
+.week-notes .note-box.warm-note{background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 9%,var(--note-paper)),var(--note-paper) 70px)}
+[data-theme=night] .note-box.warm-note{--note-paper:#1d1b22;--note-ink:#eadfcd;--note-line:color-mix(in srgb,var(--tone) 22%,transparent);border-color:color-mix(in srgb,var(--tone) 30%,#2c2a33);background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 13%,var(--note-paper)),var(--note-paper) 70px);box-shadow:0 10px 24px -14px #000c}
+[data-theme=night] .note-box.warm-note h3{color:color-mix(in srgb,var(--tone) 75%,#fff)}
+[data-theme=night] .note-box.warm-note.tone-amber{--tone:#e3ad5c}
+[data-theme=night] .note-box.warm-note.tone-rose{--tone:#e48b92}
+[data-theme=night] .note-box.warm-note.tone-sage{--tone:#8fbf9d}
+.calendar-notes{gap:16px}
+@media print{.note-box.warm-note{box-shadow:none!important;background:#fff!important}.note-box.warm-note h3 .icon{display:none}}
