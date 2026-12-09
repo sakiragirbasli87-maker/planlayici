@@ -1,4 +1,4 @@
-const CACHE='hayat-common-v28';
+const CACHE='hayat-common-v30';
 const FILES=['./','./pwa-appearance.js','./assets/pwa/night.json','./daily-quotes.js','./index.html','./app.js','./core.js','./compat.js','./account.js','./persistence.js','./sync.js','./merge.js','./firebase-config.js','./cloud.js','./xlsx.js','./styles.css','./theme-design.css','./export.js','./manifest.json','./assets/theme-art/main-hero.png','./assets/leaf.svg','./assets/brand/chapter.png','./assets/shortcut-icons/calendar.svg','./assets/shortcut-icons/target.svg','./assets/shortcut-icons/finance.svg','./assets/shortcut-icons/notes.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
