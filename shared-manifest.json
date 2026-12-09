@@ -1,9 +1,9 @@
 {
   "format": "common-ui-1",
-  "revision": "b6fa32b7c7bdcdeddfc63c56a503ca9cb0095606c3a9093fefabb178d948a69c",
+  "revision": "5f202b891b928460f4736359eada80419372fd514a64e9020b547a940e5d3d15",
   "files": {
     "account.js": "33285033f712bae8f28c3da59e272e548f6aec4646e06a3de68f7f6d02516c15",
-    "app.js": "e3810188fd8ed0e9c59f24bf08cfaf6bfbfbf69e68cb938bc2819a2c1e85c702",
+    "app.js": "62b96fa0728cbb977906ec99c41c9fc449f7aad1040e3fd501415e80a93dd184",
     "assets/brand/chapter.png": "03434590dea0d29156d81350e0a3170deddd3c6fb95aee55b1e496f6164ca4e9",
     "assets/leaf.svg": "0b4ed9e0d9e2b35a9604cf5a01635ed662bae5caa8aef354ba77a5a9e45d4f85",
     "assets/pwa/night.json": "9be894fa818271f451849b859849c1bbf74189c2648828be8fd6189d89e8ea80",
@@ -26,7 +26,7 @@
     "persistence.js": "2046fb2172cc91cbe8b9d2cb1dc44b28ffe9f9b3e68b927980d5bf2c88d701b4",
     "pwa-appearance.js": "fa3fbfe94d83ac4d3bce6d6cd40fe5b3cd740bcc6310c73df1b7007ce8189a3c",
     "styles.css": "96b600620390963d13784f7fb1b86dd552fa7f9b39fac579dde2a53cae197e47",
-    "sw.js": "5008215e153368c76ed0bea13c05e89f7d9fd59fc0827691447be7da858c946d",
+    "sw.js": "6418e5d86acd206645620a5e5f039d5a635437b0623661005df28dd244e2f491",
     "sync.js": "39df837b91ab4233e6e1534f2c1bd223a92599104d69ef26b5983ee81d2eb6a5",
     "theme-design.css": "f851c136456e41b1613e8ef9eba56280cb4e925ec1875cccc9b91195e5cc6321",
     "xlsx.js": "c6926688a3a977bf1c631fd3a31b9b0792245de7be367264121f61ebbaee42ba"
